@@ -9,7 +9,7 @@
     "no pairing/QR/camera bridge changes",
     "no Play/TestFlight/upload/deploy"
   ],
-  "release_tasks": ["release", "release-infra", "build-release", "stack-metadata", "mobile-external-url", "login-gate-first-162b", "entry-fork-187", "mobile-ime-inset", "version-bump", "native-share", "ios-apple-project-265b", "brand-icons", "plugin-motion-019", "plugin-capabilities-020", "app-name-skipi"],
+  "release_tasks": ["release", "release-infra", "build-release", "stack-metadata", "mobile-external-url", "login-gate-first-162b", "entry-fork-187", "mobile-ime-inset", "version-bump", "native-share", "ios-apple-project-265b", "brand-icons", "plugin-motion-019", "plugin-capabilities-020", "app-name-skipi", "store-purchase-035"],
   "default_task": "plugin-host",
   "exact_task_file_sets": {
     "consent193": [
@@ -532,6 +532,12 @@
       "task": "chartering-031",
       "when_all_files_in": ["dist/CHARTERING_VERSION", "dist/index.html", "dist/skipi-chartering.css", "dist/skipi-chartering.js", "src-tauri/src/commands/account_sync.rs", "src-tauri/src/commands/app_login.rs", "src-tauri/src/commands/chartering.rs", "src-tauri/src/commands/mod.rs", "src-tauri/src/commands/plugin_reviews.rs", "src-tauri/src/commands/vault.rs", "src-tauri/src/lib.rs", "tests/bundled_plugin_isolation_harness.mjs", "tests/chartering_harness.mjs", "tests/role_modules_harness.mjs"],
       "require_all_of": ["dist/CHARTERING_VERSION", "dist/skipi-chartering.js", "src-tauri/src/commands/chartering.rs", "tests/chartering_harness.mjs"]
+    },
+    {
+      "name": "Store purchase: on an iPhone the paused chartering page sells the workplace through the App Store (owner 28.11.2026)",
+      "task": "store-purchase-035",
+      "when_all_files_in": ["dist/index.html", "src-tauri/gen/apple/Sources/skipi/StoreBridge.swift", "src-tauri/gen/apple/Sources/skipi/main.mm", "src-tauri/gen/apple/skipi.xcodeproj/project.pbxproj", "src-tauri/src/commands/mod.rs", "src-tauri/src/commands/store.rs", "src-tauri/src/lib.rs", "tests/bundled_plugin_isolation_harness.mjs", "tests/chartering_harness.mjs"],
+      "require_all_of": ["src-tauri/gen/apple/Sources/skipi/StoreBridge.swift", "src-tauri/src/commands/store.rs"]
     }
   ],
   "protected_paths": [
@@ -1134,6 +1140,15 @@
       {"name": "seafarer_no_dead_tauri_invoke", "command": "node tests/no_dead_tauri_invoke_harness.mjs"},
       {"name": "seafarer_role_modules", "command": "node tests/role_modules_harness.mjs"},
       {"name": "seafarer_chartering", "command": "node tests/chartering_harness.mjs"}
+    ],
+    "store-purchase-035": [
+      {"name": "seafarer_bundled_plugin_isolation", "command": "node tests/bundled_plugin_isolation_harness.mjs"},
+      {"name": "seafarer_build_provenance", "command": "node tests/build_provenance_harness.mjs"},
+      {"name": "seafarer_presence_contract", "command": "node tests/seafarer_presence_contract_harness.mjs"},
+      {"name": "seafarer_theme_default", "command": "node tests/seafarer_theme_default_harness.mjs"},
+      {"name": "seafarer_remote_prod_delivery_config", "command": "node tests/remote_prod_delivery_config_harness.mjs"},
+      {"name": "seafarer_no_dead_tauri_invoke", "command": "node tests/no_dead_tauri_invoke_harness.mjs"},
+      {"name": "seafarer_chartering", "command": "node tests/chartering_harness.mjs"}
     ]
   },
   "allowed_file_patterns": {
@@ -1438,6 +1453,17 @@
       "tests/bundled_plugin_isolation_harness.mjs",
       "tests/chartering_harness.mjs",
       "tests/role_modules_harness.mjs"
+    ],
+    "store-purchase-035": [
+      "dist/index.html",
+      "src-tauri/gen/apple/Sources/skipi/StoreBridge.swift",
+      "src-tauri/gen/apple/Sources/skipi/main.mm",
+      "src-tauri/gen/apple/skipi.xcodeproj/project.pbxproj",
+      "src-tauri/src/commands/mod.rs",
+      "src-tauri/src/commands/store.rs",
+      "src-tauri/src/lib.rs",
+      "tests/bundled_plugin_isolation_harness.mjs",
+      "tests/chartering_harness.mjs"
     ]
   }
 }

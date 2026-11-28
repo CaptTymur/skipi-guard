@@ -33,7 +33,7 @@ SPEC = importlib.util.spec_from_loader(LOADER.name, LOADER)
 MODULE = importlib.util.module_from_spec(SPEC)
 LOADER.exec_module(MODULE)
 TASK = "app-name-skipi"
-LATER = ("my-vessel-029", "chartering-031",)  # 27.11.2026, oracle in tests/test_seafarer_my_vessel_route.py
+LATER = ("my-vessel-029", "chartering-031", "store-purchase-035",)  # 27.11.2026, oracle in tests/test_seafarer_my_vessel_route.py
 FILES = [
     "dist/index.html",
     "src-tauri/Cargo.toml",
@@ -107,7 +107,7 @@ class SeafarerAppNameRouteTests(unittest.TestCase):
         self.assertEqual([r["task"] for r in self.config["task_routing"] if r["task"] not in LATER][-1], TASK)
         self.assertEqual([t for t in self.config["allowed_file_patterns"] if t not in LATER][-1], TASK)
         self.assertEqual([t for t in self.config["harness_commands"] if t not in LATER][-1], TASK)
-        self.assertEqual(self.config["release_tasks"][-1], TASK)
+        self.assertEqual([t for t in self.config["release_tasks"] if t not in LATER][-1], TASK)
 
 
 if __name__ == "__main__":
