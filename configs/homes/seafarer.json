@@ -548,6 +548,12 @@
       "task": "chartering-port-set-040",
       "when_all_files_in": ["dist/index.html", "dist/port-db.js", "tests/chartering_harness.mjs", "tests/chartering_port_set_harness.mjs", "tests/chartering_vessel_set_harness.mjs", "tests/role_modules_harness.mjs"],
       "require_all_of": ["dist/port-db.js", "tests/chartering_port_set_harness.mjs"]
+    },
+    {
+      "name": "Jobs open to everyone: no «ready for offers» switch, nothing to fill in first (owner 30.11.2026, case 354)",
+      "task": "jobs-open-354",
+      "when_all_files_in": ["dist/index.html", "tests/bundled_plugin_isolation_harness.mjs", "tests/jobs_profile_visibility_harness.mjs"],
+      "require_all_of": ["dist/index.html", "tests/jobs_profile_visibility_harness.mjs"]
     }
   ],
   "protected_paths": [
@@ -1181,6 +1187,14 @@
       {"name": "seafarer_chartering", "command": "node tests/chartering_harness.mjs"},
       {"name": "seafarer_chartering_vessel_set", "command": "node tests/chartering_vessel_set_harness.mjs"},
       {"name": "seafarer_chartering_port_set", "command": "node tests/chartering_port_set_harness.mjs"}
+    ],
+    "jobs-open-354": [
+      {"name": "seafarer_bundled_plugin_isolation", "command": "node tests/bundled_plugin_isolation_harness.mjs"},
+      {"name": "seafarer_build_provenance", "command": "node tests/build_provenance_harness.mjs"},
+      {"name": "seafarer_presence_contract", "command": "node tests/seafarer_presence_contract_harness.mjs"},
+      {"name": "seafarer_theme_default", "command": "node tests/seafarer_theme_default_harness.mjs"},
+      {"name": "seafarer_remote_prod_delivery_config", "command": "node tests/remote_prod_delivery_config_harness.mjs"},
+      {"name": "seafarer_jobs_profile_visibility", "command": "node tests/jobs_profile_visibility_harness.mjs"}
     ]
   },
   "allowed_file_patterns": {
@@ -1510,6 +1524,11 @@
       "tests/chartering_port_set_harness.mjs",
       "tests/chartering_vessel_set_harness.mjs",
       "tests/role_modules_harness.mjs"
+    ],
+    "jobs-open-354": [
+      "dist/index.html",
+      "tests/bundled_plugin_isolation_harness.mjs",
+      "tests/jobs_profile_visibility_harness.mjs"
     ]
   }
 }

@@ -26,7 +26,7 @@ SPEC = importlib.util.spec_from_loader(LOADER.name, LOADER)
 MODULE = importlib.util.module_from_spec(SPEC)
 LOADER.exec_module(MODULE)
 TASK = "chartering-port-set-040"
-LATER = ()
+LATER = ("jobs-open-354",)  # 30.11.2026, oracle in tests/test_seafarer_jobs_open_route.py
 CORE = ["dist/port-db.js", "tests/chartering_port_set_harness.mjs"]
 OPTIONAL = ["dist/index.html", "tests/chartering_harness.mjs", "tests/chartering_vessel_set_harness.mjs", "tests/role_modules_harness.mjs"]
 
