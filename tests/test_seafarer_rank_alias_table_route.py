@@ -57,7 +57,7 @@ FORBIDDEN = [
 def load_config():
     return json.loads(CONFIG.read_text())
 
-LATER_ROUTES = ("plugins-unbundle", "role-modules-018", "crew-flow-018b", "crew-pilot-modules-018c", "crew-compliance-018d", "plugin-motion-019", "plugin-capabilities-020", "plugin-reviews-021", "empty-slots-212", "port-db-024", "app-name-skipi", "my-vessel-029", "chartering-031", "store-purchase-035", "chartering-vessel-set-039", "chartering-port-set-040")  # 24.11.2026, tests/test_seafarer_plugins_unbundle_route.py
+LATER_ROUTES = ("plugins-unbundle", "role-modules-018", "crew-flow-018b", "crew-pilot-modules-018c", "crew-compliance-018d", "plugin-motion-019", "plugin-capabilities-020", "plugin-reviews-021", "empty-slots-212", "port-db-024", "app-name-skipi", "my-vessel-029", "chartering-031", "store-purchase-035", "chartering-vessel-set-039", "chartering-port-set-040", "jobs-open-354")  # 24.11.2026, tests/test_seafarer_plugins_unbundle_route.py
 
 
 def without_route(config):
@@ -235,9 +235,14 @@ class SeafarerRankAliasTableRouteTests(unittest.TestCase):
             with self.subTest(missing=missing):
                 files = [f for f in FILES if f != missing]
                 code, result = self.verify_fixture(files, explicit=False)
+                self.assertNotEqual(result["task"], TASK)
+                if sorted(files) == ["dist/index.html", "tests/jobs_profile_visibility_harness.mjs"]:
+                    # 30.11.2026: the page with the Jobs harness and no Rust is the later route `jobs-open-354`
+                    # (case 354, oracle in tests/test_seafarer_jobs_open_route.py) — still not THIS task.
+                    self.assertEqual(result["task"], "jobs-open-354", result)
+                    continue
                 self.assertEqual(code, 1, result)
                 self.assertEqual(result["status"], "fail")
-                self.assertNotEqual(result["task"], TASK)
                 self.assertTrue(
                     any("outside allowed patterns" in error for error in result["errors"]),
                     result["errors"],
