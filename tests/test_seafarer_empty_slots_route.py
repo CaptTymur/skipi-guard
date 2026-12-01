@@ -7,7 +7,10 @@ each device uploaded its own copy. The fix touches three named files; the defaul
 `plugin-host` already lets two of them through, `src-tauri/src/frameworks.rs` (where the made-up
 date is written) is the one this route adds. The route is deliberately narrow:
   * exactly three files, no wildcard;
-  * `frameworks.rs` never moves without the sync rule (require_all_of);
+  * the route exists for `frameworks.rs`: a change without it is not this task (require_all_of);
+  * owner 01.12.2026 (case 212, answer «1» — «разрешаю правило guard»): the acceptance on two devices
+    found a second place in `frameworks.rs` that still made up the date (the three starter slots);
+    that fix touches `frameworks.rs` alone, so the sync rule is no longer required to move with it;
   * not a release task, no exact set;
   * no existing route — and not the default task `plugin-host` — is widened.
 """
@@ -29,6 +32,7 @@ LOADER.exec_module(MODULE)
 TASK = "empty-slots-212"
 CORE = ["src-tauri/src/commands/account_sync.rs", "src-tauri/src/frameworks.rs"]
 OPTIONAL = ["src-tauri/src/commands/profile.rs"]
+REQUIRED = ["src-tauri/src/frameworks.rs"]
 LATER = ("port-db-024", "app-name-skipi", "my-vessel-029", "chartering-031", "store-purchase-035", "chartering-vessel-set-039", "chartering-port-set-040", "jobs-open-354")  # 26.11.2026, oracles in tests/test_seafarer_port_db_route.py and test_seafarer_app_name_route.py
 
 
@@ -40,21 +44,20 @@ class SeafarerEmptySlotsRouteTests(unittest.TestCase):
         return any(MODULE.pattern_matches(path, p) for p in self.config["allowed_file_patterns"][task])
 
     def test_full_change_routes_to_the_task(self):
-        for diff in (CORE + OPTIONAL, CORE):
+        for diff in (CORE + OPTIONAL, CORE, REQUIRED, REQUIRED + OPTIONAL):
             self.assertEqual(MODULE.resolve_task(self.config, diff)["task"], TASK, diff)
             self.assertTrue(all(self.allowed(TASK, f) for f in diff))
 
-    def test_a_missing_core_file_is_not_routed(self):
-        for missing in CORE:
-            diff = [f for f in CORE + OPTIONAL if f != missing]
-            self.assertNotEqual(MODULE.resolve_task(self.config, diff)["task"], TASK, missing)
+    def test_a_change_without_frameworks_is_not_routed(self):
+        for diff in (["src-tauri/src/commands/account_sync.rs"], OPTIONAL, ["src-tauri/src/commands/account_sync.rs"] + OPTIONAL):
+            self.assertNotEqual(MODULE.resolve_task(self.config, diff)["task"], TASK, diff)
 
     def test_file_set_is_exactly_the_three_files_without_wildcards(self):
         self.assertEqual(sorted(self.config["allowed_file_patterns"][TASK]), sorted(CORE + OPTIONAL))
         self.assertEqual(len(CORE + OPTIONAL), 3)
         routing = [r for r in self.config["task_routing"] if r["task"] == TASK]
         self.assertEqual(len(routing), 1)
-        self.assertEqual(sorted(routing[0]["require_all_of"]), sorted(CORE))
+        self.assertEqual(routing[0]["require_all_of"], REQUIRED)
         for pattern in self.config["allowed_file_patterns"][TASK] + routing[0]["when_all_files_in"]:
             self.assertFalse(any(ch in pattern for ch in "*?["), pattern)
 

@@ -507,7 +507,7 @@
       "name": "an empty document slot is not duplicated between devices (owner 26.11.2026, case 212)",
       "task": "empty-slots-212",
       "when_all_files_in": ["src-tauri/src/commands/account_sync.rs", "src-tauri/src/commands/profile.rs", "src-tauri/src/frameworks.rs"],
-      "require_all_of": ["src-tauri/src/commands/account_sync.rs", "src-tauri/src/frameworks.rs"]
+      "require_all_of": ["src-tauri/src/frameworks.rs"]
     },
     {
       "name": "Port DB: find a port, answer the survey, leave a review (owner 26.11.2026)",
