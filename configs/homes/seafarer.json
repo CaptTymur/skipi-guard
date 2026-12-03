@@ -554,6 +554,12 @@
       "task": "jobs-open-354",
       "when_all_files_in": ["dist/index.html", "tests/bundled_plugin_isolation_harness.mjs", "tests/jobs_profile_visibility_harness.mjs"],
       "require_all_of": ["dist/index.html", "tests/jobs_profile_visibility_harness.mjs"]
+    },
+    {
+      "name": "messaging: requests carry a proof of key ownership (owner 03.12.2026, case 46)",
+      "task": "messaging-proof-46",
+      "when_all_files_in": ["dist/index.html", "src-tauri/src/commands/messaging.rs", "src-tauri/src/lib.rs"],
+      "require_all_of": ["src-tauri/src/commands/messaging.rs"]
     }
   ],
   "protected_paths": [
@@ -1195,6 +1201,14 @@
       {"name": "seafarer_theme_default", "command": "node tests/seafarer_theme_default_harness.mjs"},
       {"name": "seafarer_remote_prod_delivery_config", "command": "node tests/remote_prod_delivery_config_harness.mjs"},
       {"name": "seafarer_jobs_profile_visibility", "command": "node tests/jobs_profile_visibility_harness.mjs"}
+    ],
+    "messaging-proof-46": [
+      {"name": "seafarer_bundled_plugin_isolation", "command": "node tests/bundled_plugin_isolation_harness.mjs"},
+      {"name": "seafarer_build_provenance", "command": "node tests/build_provenance_harness.mjs"},
+      {"name": "seafarer_presence_contract", "command": "node tests/seafarer_presence_contract_harness.mjs"},
+      {"name": "seafarer_theme_default", "command": "node tests/seafarer_theme_default_harness.mjs"},
+      {"name": "seafarer_remote_prod_delivery_config", "command": "node tests/remote_prod_delivery_config_harness.mjs"},
+      {"name": "seafarer_no_dead_tauri_invoke", "command": "node tests/no_dead_tauri_invoke_harness.mjs"}
     ]
   },
   "allowed_file_patterns": {
@@ -1529,6 +1543,11 @@
       "dist/index.html",
       "tests/bundled_plugin_isolation_harness.mjs",
       "tests/jobs_profile_visibility_harness.mjs"
+    ],
+    "messaging-proof-46": [
+      "dist/index.html",
+      "src-tauri/src/commands/messaging.rs",
+      "src-tauri/src/lib.rs"
     ]
   }
 }
