@@ -27,7 +27,7 @@ SPEC = importlib.util.spec_from_loader(LOADER.name, LOADER)
 MODULE = importlib.util.module_from_spec(SPEC)
 LOADER.exec_module(MODULE)
 TASK = "jobs-open-354"
-LATER = ("messaging-proof-46", "port-reviews-feed-505",)  # 03.12.2026, oracle in tests/test_seafarer_messaging_proof_route.py
+LATER = ("messaging-proof-46", "port-reviews-feed-505", "notifications-536",)  # 03.12.2026, oracle in tests/test_seafarer_messaging_proof_route.py
 CORE = ["dist/index.html", "tests/jobs_profile_visibility_harness.mjs"]
 OPTIONAL = ["tests/bundled_plugin_isolation_harness.mjs"]
 

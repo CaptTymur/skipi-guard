@@ -28,7 +28,7 @@ SPEC = importlib.util.spec_from_loader(LOADER.name, LOADER)
 MODULE = importlib.util.module_from_spec(SPEC)
 LOADER.exec_module(MODULE)
 TASK = "store-purchase-035"
-LATER = ("chartering-vessel-set-039", "chartering-port-set-040", "jobs-open-354", "messaging-proof-46", "port-reviews-feed-505",)  # 29.11.2026, oracle in tests/test_seafarer_chartering_vessel_set_route.py
+LATER = ("chartering-vessel-set-039", "chartering-port-set-040", "jobs-open-354", "messaging-proof-46", "port-reviews-feed-505", "notifications-536",)  # 29.11.2026, oracle in tests/test_seafarer_chartering_vessel_set_route.py
 CORE = ["src-tauri/gen/apple/Sources/skipi/StoreBridge.swift", "src-tauri/src/commands/store.rs"]
 OPTIONAL = ["dist/index.html", "src-tauri/gen/apple/Sources/skipi/main.mm", "src-tauri/gen/apple/skipi.xcodeproj/project.pbxproj",
             "src-tauri/src/commands/mod.rs", "src-tauri/src/lib.rs", "tests/bundled_plugin_isolation_harness.mjs",
