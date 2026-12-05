@@ -30,7 +30,7 @@ SPEC = importlib.util.spec_from_loader(LOADER.name, LOADER)
 MODULE = importlib.util.module_from_spec(SPEC)
 LOADER.exec_module(MODULE)
 TASK = "plugin-capabilities-020"
-LATER = ("plugin-reviews-021", "empty-slots-212", "port-db-024", "app-name-skipi", "my-vessel-029", "chartering-031", "store-purchase-035", "chartering-vessel-set-039", "chartering-port-set-040", "jobs-open-354", "messaging-proof-46", "port-reviews-feed-505", "notifications-536", "experience-roles-516", "chartering-map-565")  # 25.11.2026, oracle in tests/test_seafarer_plugin_reviews_route.py
+LATER = ("plugin-reviews-021", "empty-slots-212", "port-db-024", "app-name-skipi", "my-vessel-029", "chartering-031", "store-purchase-035", "chartering-vessel-set-039", "chartering-port-set-040", "jobs-open-354", "messaging-proof-46", "port-reviews-feed-505", "notifications-536", "experience-roles-516", "chartering-map-565", "chartering-module-bump")  # 25.11.2026, oracle in tests/test_seafarer_plugin_reviews_route.py
 CORE = ["dist/plugin-remote-boot.js", "src-tauri/src/commands/plugin_device.rs", "tests/remote_prod_delivery_config_harness.mjs"]
 MANIFEST = "src-tauri/gen/android/app/src/main/AndroidManifest.xml"
 ACTIVITY = "src-tauri/gen/android/app/src/main/java/app/skipi/seafarer/MainActivity.kt"
