@@ -578,6 +578,12 @@
       "task": "experience-roles-516",
       "when_all_files_in": ["dist/index.html", "src-tauri/src/commands/account_sync.rs", "src-tauri/src/commands/work_history.rs", "src-tauri/src/db.rs", "tests/bundled_plugin_isolation_harness.mjs"],
       "require_all_of": ["dist/index.html", "src-tauri/src/commands/account_sync.rs", "src-tauri/src/commands/work_history.rs", "src-tauri/src/db.rs", "tests/bundled_plugin_isolation_harness.mjs"]
+    },
+    {
+      "name": "Chartering map: the «Map» of the old Skipi Broker in the chartering profile, with Leaflet and the world outline (owner 05.12.2026, case 565)",
+      "task": "chartering-map-565",
+      "when_all_files_in": ["dist/chartering-map.css", "dist/chartering-map.js", "dist/index.html", "dist/leaflet/leaflet.css", "dist/leaflet/leaflet.js", "dist/leaflet/world.geojson", "tests/bundled_plugin_isolation_harness.mjs", "tests/chartering_map_harness.mjs", "tests/role_modules_harness.mjs"],
+      "require_all_of": ["dist/chartering-map.js", "dist/index.html", "tests/chartering_map_harness.mjs"]
     }
   ],
   "protected_paths": [
@@ -1252,6 +1258,17 @@
       {"name": "seafarer_theme_default", "command": "node tests/seafarer_theme_default_harness.mjs"},
       {"name": "seafarer_remote_prod_delivery_config", "command": "node tests/remote_prod_delivery_config_harness.mjs"},
       {"name": "seafarer_no_dead_tauri_invoke", "command": "node tests/no_dead_tauri_invoke_harness.mjs"}
+    ],
+    "chartering-map-565": [
+      {"name": "seafarer_bundled_plugin_isolation", "command": "node tests/bundled_plugin_isolation_harness.mjs"},
+      {"name": "seafarer_build_provenance", "command": "node tests/build_provenance_harness.mjs"},
+      {"name": "seafarer_presence_contract", "command": "node tests/seafarer_presence_contract_harness.mjs"},
+      {"name": "seafarer_theme_default", "command": "node tests/seafarer_theme_default_harness.mjs"},
+      {"name": "seafarer_remote_prod_delivery_config", "command": "node tests/remote_prod_delivery_config_harness.mjs"},
+      {"name": "seafarer_no_dead_tauri_invoke", "command": "node tests/no_dead_tauri_invoke_harness.mjs"},
+      {"name": "seafarer_role_modules", "command": "node tests/role_modules_harness.mjs"},
+      {"name": "seafarer_chartering", "command": "node tests/chartering_harness.mjs"},
+      {"name": "seafarer_chartering_map", "command": "node tests/chartering_map_harness.mjs"}
     ]
   },
   "allowed_file_patterns": {
@@ -1613,6 +1630,17 @@
       "src-tauri/src/commands/work_history.rs",
       "src-tauri/src/db.rs",
       "tests/bundled_plugin_isolation_harness.mjs"
+    ],
+    "chartering-map-565": [
+      "dist/chartering-map.css",
+      "dist/chartering-map.js",
+      "dist/index.html",
+      "dist/leaflet/leaflet.css",
+      "dist/leaflet/leaflet.js",
+      "dist/leaflet/world.geojson",
+      "tests/bundled_plugin_isolation_harness.mjs",
+      "tests/chartering_map_harness.mjs",
+      "tests/role_modules_harness.mjs"
     ]
   }
 }
