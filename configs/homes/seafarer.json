@@ -586,10 +586,10 @@
       "require_all_of": ["dist/chartering-map.js", "dist/index.html", "tests/chartering_map_harness.mjs"]
     },
     {
-      "name": "Chartering module bump: a new pinned build of @skipi/chartering with no change in the home (owner 05.12.2026, case 349)",
+      "name": "Chartering module bump: a new pinned build of @skipi/chartering, alone or with its wiring in the page; no native code (owner 05.12.2026, cases 349, 567)",
       "task": "chartering-module-bump",
-      "when_all_files_in": ["dist/CHARTERING_VERSION", "dist/skipi-chartering.css", "dist/skipi-chartering.js", "tests/chartering_harness.mjs"],
-      "require_all_of": ["dist/CHARTERING_VERSION", "dist/skipi-chartering.js"]
+      "when_all_files_in": ["dist/CHARTERING_VERSION", "dist/index.html", "dist/skipi-chartering.css", "dist/skipi-chartering.js", "tests/bundled_plugin_isolation_harness.mjs", "tests/chartering_harness.mjs"],
+      "require_all_of": ["dist/CHARTERING_VERSION", "dist/skipi-chartering.js", "tests/chartering_harness.mjs"]
     }
   ],
   "protected_paths": [
@@ -1662,8 +1662,10 @@
     ],
     "chartering-module-bump": [
       "dist/CHARTERING_VERSION",
+      "dist/index.html",
       "dist/skipi-chartering.css",
       "dist/skipi-chartering.js",
+      "tests/bundled_plugin_isolation_harness.mjs",
       "tests/chartering_harness.mjs"
     ]
   }
