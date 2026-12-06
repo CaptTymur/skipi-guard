@@ -578,6 +578,12 @@
       "task": "experience-roles-516",
       "when_all_files_in": ["dist/index.html", "src-tauri/src/commands/account_sync.rs", "src-tauri/src/commands/work_history.rs", "src-tauri/src/db.rs", "tests/bundled_plugin_isolation_harness.mjs"],
       "require_all_of": ["dist/index.html", "src-tauri/src/commands/account_sync.rs", "src-tauri/src/commands/work_history.rs", "src-tauri/src/db.rs", "tests/bundled_plugin_isolation_harness.mjs"]
+    },
+    {
+      "name": "Chartering module bump: a new pinned build of @skipi/chartering, alone or with its wiring in the page; no native code (owner 05.12.2026, cases 349, 567)",
+      "task": "chartering-module-bump",
+      "when_all_files_in": ["dist/CHARTERING_VERSION", "dist/index.html", "dist/skipi-chartering.css", "dist/skipi-chartering.js", "tests/bundled_plugin_isolation_harness.mjs", "tests/chartering_harness.mjs"],
+      "require_all_of": ["dist/CHARTERING_VERSION", "dist/skipi-chartering.js", "tests/chartering_harness.mjs"]
     }
   ],
   "protected_paths": [
@@ -1252,6 +1258,18 @@
       {"name": "seafarer_theme_default", "command": "node tests/seafarer_theme_default_harness.mjs"},
       {"name": "seafarer_remote_prod_delivery_config", "command": "node tests/remote_prod_delivery_config_harness.mjs"},
       {"name": "seafarer_no_dead_tauri_invoke", "command": "node tests/no_dead_tauri_invoke_harness.mjs"}
+    ],
+    "chartering-module-bump": [
+      {"name": "seafarer_bundled_plugin_isolation", "command": "node tests/bundled_plugin_isolation_harness.mjs"},
+      {"name": "seafarer_build_provenance", "command": "node tests/build_provenance_harness.mjs"},
+      {"name": "seafarer_presence_contract", "command": "node tests/seafarer_presence_contract_harness.mjs"},
+      {"name": "seafarer_theme_default", "command": "node tests/seafarer_theme_default_harness.mjs"},
+      {"name": "seafarer_remote_prod_delivery_config", "command": "node tests/remote_prod_delivery_config_harness.mjs"},
+      {"name": "seafarer_no_dead_tauri_invoke", "command": "node tests/no_dead_tauri_invoke_harness.mjs"},
+      {"name": "seafarer_role_modules", "command": "node tests/role_modules_harness.mjs"},
+      {"name": "seafarer_chartering", "command": "node tests/chartering_harness.mjs"},
+      {"name": "seafarer_chartering_vessel_set", "command": "node tests/chartering_vessel_set_harness.mjs"},
+      {"name": "seafarer_chartering_port_set", "command": "node tests/chartering_port_set_harness.mjs"}
     ]
   },
   "allowed_file_patterns": {
@@ -1613,6 +1631,14 @@
       "src-tauri/src/commands/work_history.rs",
       "src-tauri/src/db.rs",
       "tests/bundled_plugin_isolation_harness.mjs"
+    ],
+    "chartering-module-bump": [
+      "dist/CHARTERING_VERSION",
+      "dist/index.html",
+      "dist/skipi-chartering.css",
+      "dist/skipi-chartering.js",
+      "tests/bundled_plugin_isolation_harness.mjs",
+      "tests/chartering_harness.mjs"
     ]
   }
 }
