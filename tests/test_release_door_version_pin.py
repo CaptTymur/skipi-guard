@@ -188,7 +188,9 @@ class UnpinnedVersionMoves(unittest.TestCase):
         # 16 doors measured 2026-10-29. Its own file list holds no version-bearing file.
         # 18: `plugin-capabilities-020` joined the same day for the same reason (it carries src-tauri/gen/**).
         # 19 since 28.11.2026: `store-purchase-035` is a release task for the same reason (three files under src-tauri/gen/apple).
-        self.assertEqual(19, closed, "the measured radius of open doors changed")
+        # 20 since 07.12.2026: `release-guarded-main-61` is a release task (it carries the release workflow, a
+        # release-sensitive path); its route takes that one file alone, and a version-bearing file pushed through it is reported.
+        self.assertEqual(20, closed, "the measured radius of open doors changed")
 
     def test_a_diff_with_no_version_bearing_path_is_never_flagged(self):
         config = home_config("crewing")
