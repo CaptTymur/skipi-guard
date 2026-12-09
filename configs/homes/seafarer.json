@@ -604,6 +604,12 @@
       "require_all_of": ["dist/index.html", "src-tauri/src/commands/salary_survey.rs", "tests/bundled_plugin_isolation_harness.mjs"]
     },
     {
+      "name": "Documents: several documents at once — a folder or marked files, one list to confirm (owner 09.12.2026, case 213)",
+      "task": "add-several-213",
+      "when_all_files_in": ["dist/index.html", "src-tauri/src/commands/folder_documents.rs", "src-tauri/src/commands/mod.rs", "src-tauri/src/lib.rs", "tests/bundled_plugin_isolation_harness.mjs"],
+      "require_all_of": ["dist/index.html", "src-tauri/src/commands/folder_documents.rs", "tests/bundled_plugin_isolation_harness.mjs"]
+    },
+    {
       "name": "Release workflow: a release is built only from a commit of main whose pull request passed Skipi Guard (owner 07.12.2026, case 61)",
       "task": "release-guarded-main-61",
       "when_all_files_in": [".github/workflows/release.yml"],
@@ -1323,6 +1329,14 @@
       {"name": "seafarer_no_dead_tauri_invoke", "command": "node tests/no_dead_tauri_invoke_harness.mjs"},
       {"name": "seafarer_intelligence_contract", "command": "node tests/intelligence_contract_harness.mjs"}
     ],
+    "add-several-213": [
+      {"name": "seafarer_bundled_plugin_isolation", "command": "node tests/bundled_plugin_isolation_harness.mjs"},
+      {"name": "seafarer_build_provenance", "command": "node tests/build_provenance_harness.mjs"},
+      {"name": "seafarer_presence_contract", "command": "node tests/seafarer_presence_contract_harness.mjs"},
+      {"name": "seafarer_theme_default", "command": "node tests/seafarer_theme_default_harness.mjs"},
+      {"name": "seafarer_remote_prod_delivery_config", "command": "node tests/remote_prod_delivery_config_harness.mjs"},
+      {"name": "seafarer_no_dead_tauri_invoke", "command": "node tests/no_dead_tauri_invoke_harness.mjs"}
+    ],
     "release-guarded-main-61": [
       {"name": "seafarer_bundled_plugin_isolation", "command": "node tests/bundled_plugin_isolation_harness.mjs"},
       {"name": "seafarer_build_provenance", "command": "node tests/build_provenance_harness.mjs"},
@@ -1723,6 +1737,13 @@
       "dist/intelligence.js",
       "src-tauri/src/commands/mod.rs",
       "src-tauri/src/commands/salary_survey.rs",
+      "src-tauri/src/lib.rs",
+      "tests/bundled_plugin_isolation_harness.mjs"
+    ],
+    "add-several-213": [
+      "dist/index.html",
+      "src-tauri/src/commands/folder_documents.rs",
+      "src-tauri/src/commands/mod.rs",
       "src-tauri/src/lib.rs",
       "tests/bundled_plugin_isolation_harness.mjs"
     ],

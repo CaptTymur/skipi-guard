@@ -26,7 +26,7 @@ SPEC = importlib.util.spec_from_loader(LOADER.name, LOADER)
 MODULE = importlib.util.module_from_spec(SPEC)
 LOADER.exec_module(MODULE)
 TASK = "chartering-vessel-set-039"
-LATER = ("chartering-port-set-040", "jobs-open-354", "messaging-proof-46", "port-reviews-feed-505", "notifications-536", "experience-roles-516", "chartering-module-bump", "academy-mobile-066", "chartering-map-565", "salary-survey-7", "release-guarded-main-61",)  # 29.11.2026, oracle in tests/test_seafarer_chartering_port_set_route.py
+LATER = ("chartering-port-set-040", "jobs-open-354", "messaging-proof-46", "port-reviews-feed-505", "notifications-536", "experience-roles-516", "chartering-module-bump", "academy-mobile-066", "chartering-map-565", "salary-survey-7", "add-several-213", "release-guarded-main-61",)  # 29.11.2026, oracle in tests/test_seafarer_chartering_port_set_route.py
 CORE = ["dist/vessel-db.js", "tests/chartering_vessel_set_harness.mjs"]
 OPTIONAL = ["dist/index.html", "tests/chartering_harness.mjs"]
 
