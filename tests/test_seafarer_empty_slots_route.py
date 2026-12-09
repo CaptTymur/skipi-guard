@@ -33,7 +33,7 @@ TASK = "empty-slots-212"
 CORE = ["src-tauri/src/commands/account_sync.rs", "src-tauri/src/frameworks.rs"]
 OPTIONAL = ["src-tauri/src/commands/profile.rs"]
 REQUIRED = ["src-tauri/src/frameworks.rs"]
-LATER = ("port-db-024", "app-name-skipi", "my-vessel-029", "chartering-031", "store-purchase-035", "chartering-vessel-set-039", "chartering-port-set-040", "jobs-open-354", "messaging-proof-46", "port-reviews-feed-505", "notifications-536", "experience-roles-516", "chartering-module-bump", "academy-mobile-066", "chartering-map-565", "release-guarded-main-61")  # 26.11.2026, oracles in tests/test_seafarer_port_db_route.py and test_seafarer_app_name_route.py
+LATER = ("port-db-024", "app-name-skipi", "my-vessel-029", "chartering-031", "store-purchase-035", "chartering-vessel-set-039", "chartering-port-set-040", "jobs-open-354", "messaging-proof-46", "port-reviews-feed-505", "notifications-536", "experience-roles-516", "chartering-module-bump", "academy-mobile-066", "chartering-map-565", "salary-survey-7", "release-guarded-main-61")  # 26.11.2026, oracles in tests/test_seafarer_port_db_route.py and test_seafarer_app_name_route.py
 
 
 class SeafarerEmptySlotsRouteTests(unittest.TestCase):

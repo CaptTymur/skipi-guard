@@ -28,7 +28,7 @@ SPEC = importlib.util.spec_from_loader(LOADER.name, LOADER)
 MODULE = importlib.util.module_from_spec(SPEC)
 LOADER.exec_module(MODULE)
 TASK = "port-db-024"
-LATER = ("app-name-skipi", "my-vessel-029", "chartering-031", "store-purchase-035", "chartering-vessel-set-039", "chartering-port-set-040", "jobs-open-354", "messaging-proof-46", "port-reviews-feed-505", "notifications-536", "experience-roles-516", "chartering-module-bump", "academy-mobile-066", "chartering-map-565", "release-guarded-main-61",)  # 26.11.2026, oracle in tests/test_seafarer_app_name_route.py
+LATER = ("app-name-skipi", "my-vessel-029", "chartering-031", "store-purchase-035", "chartering-vessel-set-039", "chartering-port-set-040", "jobs-open-354", "messaging-proof-46", "port-reviews-feed-505", "notifications-536", "experience-roles-516", "chartering-module-bump", "academy-mobile-066", "chartering-map-565", "salary-survey-7", "release-guarded-main-61",)  # 26.11.2026, oracle in tests/test_seafarer_app_name_route.py
 CORE = ["dist/PORTS_VERSION", "dist/port-db.js", "src-tauri/src/commands/port_reviews.rs", "tests/port_db_harness.mjs"]
 OPTIONAL = [
     "dist/index.html", "dist/port-db.css", "dist/skipi-ports.data.js", "dist/skipi-ports.js",
