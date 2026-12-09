@@ -28,7 +28,7 @@ SPEC = importlib.util.spec_from_loader(LOADER.name, LOADER)
 MODULE = importlib.util.module_from_spec(SPEC)
 LOADER.exec_module(MODULE)
 TASK = "chartering-031"
-LATER = ("store-purchase-035", "chartering-vessel-set-039", "chartering-port-set-040", "jobs-open-354", "messaging-proof-46", "port-reviews-feed-505", "notifications-536", "experience-roles-516", "chartering-module-bump", "academy-mobile-066", "chartering-map-565", "release-guarded-main-61",)  # 28.11.2026, oracle in tests/test_seafarer_store_purchase_route.py
+LATER = ("store-purchase-035", "chartering-vessel-set-039", "chartering-port-set-040", "jobs-open-354", "messaging-proof-46", "port-reviews-feed-505", "notifications-536", "experience-roles-516", "chartering-module-bump", "academy-mobile-066", "chartering-map-565", "salary-survey-7", "release-guarded-main-61",)  # 28.11.2026, oracle in tests/test_seafarer_store_purchase_route.py
 CORE = ["dist/CHARTERING_VERSION", "dist/skipi-chartering.js", "src-tauri/src/commands/chartering.rs", "tests/chartering_harness.mjs"]
 OPTIONAL = ["dist/index.html", "dist/skipi-chartering.css", "src-tauri/src/commands/account_sync.rs", "src-tauri/src/commands/app_login.rs",
             "src-tauri/src/commands/mod.rs", "src-tauri/src/commands/plugin_reviews.rs", "src-tauri/src/commands/vault.rs", "src-tauri/src/lib.rs",
