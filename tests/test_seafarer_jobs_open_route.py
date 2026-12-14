@@ -27,7 +27,7 @@ SPEC = importlib.util.spec_from_loader(LOADER.name, LOADER)
 MODULE = importlib.util.module_from_spec(SPEC)
 LOADER.exec_module(MODULE)
 TASK = "jobs-open-354"
-LATER = ("messaging-proof-46", "port-reviews-feed-505", "notifications-536", "experience-roles-516", "chartering-module-bump", "academy-mobile-066", "chartering-map-565", "salary-survey-7", "add-several-213", "profile-sections-099", "document-links-100", "seafarer-profile-module-101", "cv-import-104", "no-safe-cv-104", "vessel-module-bump", "release-guarded-main-61",)  # 03.12.2026, oracle in tests/test_seafarer_messaging_proof_route.py
+LATER = ("messaging-proof-46", "port-reviews-feed-505", "notifications-536", "experience-roles-516", "chartering-module-bump", "academy-mobile-066", "chartering-map-565", "salary-survey-7", "add-several-213", "profile-sections-099", "document-links-100", "seafarer-profile-module-101", "cv-import-104", "no-safe-cv-104", "vessel-module-bump", "crewing-ui-106", "release-guarded-main-61",)  # 03.12.2026, oracle in tests/test_seafarer_messaging_proof_route.py
 CORE = ["dist/index.html", "tests/jobs_profile_visibility_harness.mjs"]
 OPTIONAL = ["tests/bundled_plugin_isolation_harness.mjs"]
 
