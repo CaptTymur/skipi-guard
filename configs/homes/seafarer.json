@@ -670,9 +670,9 @@
       "require_all_of": ["dist/index.html", "scripts/pre_release_smoke.py", "src-tauri/resources/demo-vault.zip", "src-tauri/src/commands/profile.rs", "src-tauri/src/demo.rs", "src-tauri/src/lib.rs", "tests/bundled_plugin_isolation_harness.mjs", "tests/demo_vault_contract_harness.mjs", "tests/login_gate_first_screen_harness.mjs"]
     },
     {
-      "name": "chartering map 782: the map module alone — its script, its styles and its harness; the page and Leaflet stay untouched (owner 16.12.2026, case 782 step 2)",
+      "name": "chartering map 782: the map module alone — its script, its styles, its outline of the world and its harness; the page and the Leaflet library stay untouched (owner 16.12.2026, case 782 step 2; the outline — owner 18.12.2026)",
       "task": "chartering-map-module-782",
-      "when_all_files_in": ["dist/chartering-map.css", "dist/chartering-map.js", "tests/chartering_map_harness.mjs"],
+      "when_all_files_in": ["dist/chartering-map.css", "dist/chartering-map.js", "dist/leaflet/world.geojson", "tests/chartering_map_harness.mjs"],
       "require_all_of": ["dist/chartering-map.js", "tests/chartering_map_harness.mjs"]
     },
     {
@@ -1927,6 +1927,7 @@
     "chartering-map-module-782": [
       "dist/chartering-map.css",
       "dist/chartering-map.js",
+      "dist/leaflet/world.geojson",
       "tests/chartering_map_harness.mjs"
     ],
     "chartering-module-bump": [
