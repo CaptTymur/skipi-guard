@@ -348,7 +348,7 @@ class SeafarerAiRecognizeRouteTests(unittest.TestCase):
         # first-match: appended after the 14 historical rules, before R2.
         # Preserve the prior exact routing order; sync has its own contract suite.
         routing_tasks = [rule["task"] for rule in config["task_routing"]
-                         if rule["task"] not in ("one-account-sync-192", "consent193", "jobs-profile-visibility-s2", "seafarer-rank-alias-table", "plugins-unbundle", "role-modules-018", "crew-flow-018b", "crew-pilot-modules-018c", "crew-compliance-018d", "plugin-motion-019", "plugin-capabilities-020", "plugin-reviews-021", "empty-slots-212", "port-db-024", "app-name-skipi", "my-vessel-029", "chartering-031", "store-purchase-035", "chartering-vessel-set-039", "chartering-port-set-040", "jobs-open-354", "messaging-proof-46", "port-reviews-feed-505", "notifications-536", "experience-roles-516", "chartering-module-bump", "academy-mobile-066", "chartering-map-565", "salary-survey-7", "add-several-213", "profile-sections-099", "document-links-100", "seafarer-profile-module-101", "cv-import-104", "no-safe-cv-104", "vessel-module-bump", "crewing-ui-106", "cards-733", "recognize-pages-575", "remove-demo-311", "chartering-map-module-782", "release-guarded-main-61")]
+                         if rule["task"] not in ("one-account-sync-192", "consent193", "jobs-profile-visibility-s2", "seafarer-rank-alias-table", "plugins-unbundle", "role-modules-018", "crew-flow-018b", "crew-pilot-modules-018c", "crew-compliance-018d", "plugin-motion-019", "plugin-capabilities-020", "plugin-reviews-021", "empty-slots-212", "port-db-024", "app-name-skipi", "my-vessel-029", "chartering-031", "store-purchase-035", "chartering-vessel-set-039", "chartering-port-set-040", "jobs-open-354", "messaging-proof-46", "port-reviews-feed-505", "notifications-536", "experience-roles-516", "chartering-module-bump", "academy-mobile-066", "chartering-map-565", "salary-survey-7", "add-several-213", "profile-sections-099", "document-links-100", "seafarer-profile-module-101", "cv-import-104", "no-safe-cv-104", "vessel-module-bump", "crewing-ui-106", "cards-733", "recognize-pages-575", "remove-demo-311", "chartering-map-module-782", "cv-layouts-882", "release-guarded-main-61")]
         self.assertEqual(len(routing_tasks), 20)
         # …followed by the two brand-icon routes of wave 0.4.192 (2026-09-12,
         # oracle in tests/test_seafarer_brand_icons_route.py).
@@ -438,10 +438,15 @@ class SeafarerAiRecognizeRouteTests(unittest.TestCase):
                 if task == "no-safe-cv-104" and closed == "src-tauri/src/commands/cv_commands.rs":
                     # Owner 13-14.12.2026: the redacted CV is removed as an entity; this one route deletes its command.
                     continue
+                if task == "cv-layouts-882" and closed == "src-tauri/src/commands/cv_commands.rs":
+                    # Owner 19.12.2026 (case 882, «Даю слово, заводи маршрут и открывай PR»): the export commands take
+                    # the layout chosen above the CV preview; this one route passes it through.
+                    continue
                 self.assertNotIn(closed, patterns, f"{closed} opened by {task}")
         opened_by = [task for task, patterns in config["allowed_file_patterns"].items() if "src-tauri/src/commands/packages.rs" in patterns]
         # ...and the route that removes the redacted CV from the mailing commands (owner 13-14.12.2026).
-        self.assertEqual(sorted(opened_by), ["native-share", "no-safe-cv-104"])
+        # ...and the route of the CV layouts, whose mailing command takes the chosen layout (owner 19.12.2026, case 882).
+        self.assertEqual(sorted(opened_by), ["cv-layouts-882", "native-share", "no-safe-cv-104"])
 
     # Neighbour routes are not shadowed; the default stays the default.
     def test_route_does_not_shadow_neighbour_routes(self) -> None:
