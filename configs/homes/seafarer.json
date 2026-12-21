@@ -640,9 +640,9 @@
       "require_all_of": ["dist/index.html", "src-tauri/src/commands/cv_commands.rs", "src-tauri/src/commands/packages.rs", "src-tauri/src/cv.rs", "tests/bundled_plugin_isolation_harness.mjs"]
     },
     {
-      "name": "Projects 916: the card of approved Skipi Projects for the seafarers they are for, and the screen of a Company account that works in the browser; a new native command file, its declaration and registration, the page, the role of the login and the page's harness (owner 20.12.2026, case 916, answers 131-card and 131-app)",
+      "name": "Projects 916: the card of approved Skipi Projects for the seafarers they are for, and the screen of a Company account that works in the browser; a new native command file, its declaration and registration, the page, the role of the login and the page's harness (owner 20.12.2026, case 916, answers 131-card and 131-app); since 21.12.2026 (answer company-shell) the Company account works in the app with its own tools — its empty cache (vault.rs) and the role modules harness move with them",
       "task": "projects-916",
-      "when_all_files_in": ["dist/index.html", "src-tauri/src/commands/app_login.rs", "src-tauri/src/commands/mod.rs", "src-tauri/src/commands/projects.rs", "src-tauri/src/lib.rs", "tests/bundled_plugin_isolation_harness.mjs"],
+      "when_all_files_in": ["dist/index.html", "src-tauri/src/commands/app_login.rs", "src-tauri/src/commands/mod.rs", "src-tauri/src/commands/projects.rs", "src-tauri/src/commands/vault.rs", "src-tauri/src/lib.rs", "tests/bundled_plugin_isolation_harness.mjs", "tests/role_modules_harness.mjs"],
       "require_all_of": ["dist/index.html", "src-tauri/src/commands/projects.rs", "tests/bundled_plugin_isolation_harness.mjs"]
     },
     {
@@ -1423,7 +1423,8 @@
       {"name": "seafarer_presence_contract", "command": "node tests/seafarer_presence_contract_harness.mjs"},
       {"name": "seafarer_theme_default", "command": "node tests/seafarer_theme_default_harness.mjs"},
       {"name": "seafarer_remote_prod_delivery_config", "command": "node tests/remote_prod_delivery_config_harness.mjs"},
-      {"name": "seafarer_no_dead_tauri_invoke", "command": "node tests/no_dead_tauri_invoke_harness.mjs"}
+      {"name": "seafarer_no_dead_tauri_invoke", "command": "node tests/no_dead_tauri_invoke_harness.mjs"},
+      {"name": "seafarer_role_modules", "command": "node tests/role_modules_harness.mjs"}
     ],
     "remove-demo-311": [
       {"name": "seafarer_bundled_plugin_isolation", "command": "node tests/bundled_plugin_isolation_harness.mjs"},
@@ -1954,8 +1955,10 @@
       "src-tauri/src/commands/app_login.rs",
       "src-tauri/src/commands/mod.rs",
       "src-tauri/src/commands/projects.rs",
+      "src-tauri/src/commands/vault.rs",
       "src-tauri/src/lib.rs",
-      "tests/bundled_plugin_isolation_harness.mjs"
+      "tests/bundled_plugin_isolation_harness.mjs",
+      "tests/role_modules_harness.mjs"
     ],
     "remove-demo-311": [
       "dist/index.html",
