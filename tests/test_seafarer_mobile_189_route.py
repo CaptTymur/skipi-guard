@@ -274,13 +274,18 @@ class SeafarerMobile189RouteTests(unittest.TestCase):
         # comes with it. dist/index.html stays green because plugin-host
         # already allows it; dist/intelligence.js stays RED because nothing
         # allows it without a Rust file — in both cases the route is not used.
+        # Since 23.12.2026 (owner, case 973, answer guard-2) the screen's file ALONE has a route of its own,
+        # `information-sync-973` (oracle in tests/test_seafarer_information_sync_973_route.py); together with the page
+        # it is still not allowed without a Rust file.
+        proc, payload = self.verify_updates(self.candidate(["dist/intelligence.js"]), prefix="skipi-guard-seafarer-189-norust-intelligence-only-")
+        self.assertNotEqual(payload["task"], ROUTE_TASK)
+        self.assertEqual(payload["task"], "information-sync-973")
         for label, files, expect_pass in (
             ("dist-index-only", ["dist/index.html"], True),
             ("dist-and-harness", ["dist/index.html", "tests/bundled_plugin_isolation_harness.mjs"], True),
             ("dist-lib-harness", ["dist/index.html", "src-tauri/src/lib.rs", "tests/bundled_plugin_isolation_harness.mjs"], True),
             ("lib-only", ["src-tauri/src/lib.rs"], True),
             ("harness-only", ["tests/bundled_plugin_isolation_harness.mjs"], True),
-            ("intelligence-only", ["dist/intelligence.js"], False),
             ("dist-pair-no-rust", ["dist/index.html", "dist/intelligence.js"], False),
         ):
             with self.subTest(case=label):
