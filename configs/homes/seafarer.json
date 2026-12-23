@@ -652,6 +652,12 @@
       "require_all_of": ["dist/index.html", "tests/bundled_plugin_isolation_harness.mjs", "tests/chartering_vessel_set_harness.mjs"]
     },
     {
+      "name": "Information screen and the sync harness, 973: the screen «Information» loses its intro card and repeated title like the other phone screens (its own file, optionally its styles and the page's harness), and the harness of one-account sync is repaired after the documents list of case 973 (owner 23.12.2026, case 973, answer guard-2: «Да, оба разрешения»); no page, no native code",
+      "task": "information-sync-973",
+      "when_all_files_in": ["dist/intelligence.css", "dist/intelligence.js", "tests/bundled_plugin_isolation_harness.mjs", "tests/one_account_sync_harness.mjs"],
+      "require_any_of": ["dist/intelligence.js", "tests/one_account_sync_harness.mjs"]
+    },
+    {
       "name": "The safe (redacted) CV is removed as an entity: its renderer, its command and the mailing parameter go; one real CV remains (owner 13-14.12.2026, tasks/104)",
       "task": "no-safe-cv-104",
       "when_all_files_in": ["dist/index.html", "src-tauri/src/commands/cv_commands.rs", "src-tauri/src/commands/packages.rs", "src-tauri/src/cv.rs", "src-tauri/src/db.rs", "src-tauri/src/lib.rs", "tests/bundled_plugin_isolation_harness.mjs"],
@@ -1442,6 +1448,15 @@
       {"name": "seafarer_vessel_db_contract", "command": "node tests/vessel_db_contract_harness.mjs"},
       {"name": "seafarer_no_dead_tauri_invoke", "command": "node tests/no_dead_tauri_invoke_harness.mjs"}
     ],
+    "information-sync-973": [
+      {"name": "seafarer_bundled_plugin_isolation", "command": "node tests/bundled_plugin_isolation_harness.mjs"},
+      {"name": "seafarer_build_provenance", "command": "node tests/build_provenance_harness.mjs"},
+      {"name": "seafarer_presence_contract", "command": "node tests/seafarer_presence_contract_harness.mjs"},
+      {"name": "seafarer_theme_default", "command": "node tests/seafarer_theme_default_harness.mjs"},
+      {"name": "seafarer_remote_prod_delivery_config", "command": "node tests/remote_prod_delivery_config_harness.mjs"},
+      {"name": "seafarer_one_account_sync", "command": "node tests/one_account_sync_harness.mjs"},
+      {"name": "seafarer_no_dead_tauri_invoke", "command": "node tests/no_dead_tauri_invoke_harness.mjs"}
+    ],
     "remove-demo-311": [
       {"name": "seafarer_bundled_plugin_isolation", "command": "node tests/bundled_plugin_isolation_harness.mjs"},
       {"name": "seafarer_login_gate_first_screen", "command": "node tests/login_gate_first_screen_harness.mjs"},
@@ -1980,6 +1995,12 @@
       "dist/index.html",
       "tests/bundled_plugin_isolation_harness.mjs",
       "tests/chartering_vessel_set_harness.mjs"
+    ],
+    "information-sync-973": [
+      "dist/intelligence.css",
+      "dist/intelligence.js",
+      "tests/bundled_plugin_isolation_harness.mjs",
+      "tests/one_account_sync_harness.mjs"
     ],
     "remove-demo-311": [
       "dist/index.html",
