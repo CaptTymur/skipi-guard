@@ -279,7 +279,7 @@ class SeafarerMobile189RouteTests(unittest.TestCase):
         # it is still not allowed without a Rust file.
         proc, payload = self.verify_updates(self.candidate(["dist/intelligence.js"]), prefix="skipi-guard-seafarer-189-norust-intelligence-only-")
         self.assertNotEqual(payload["task"], ROUTE_TASK)
-        self.assertEqual(payload["task"], "information-sync-973")
+        self.assertEqual(payload["task"], "information-sync-973", "third-party-name-979")
         for label, files, expect_pass in (
             ("dist-index-only", ["dist/index.html"], True),
             ("dist-and-harness", ["dist/index.html", "tests/bundled_plugin_isolation_harness.mjs"], True),
