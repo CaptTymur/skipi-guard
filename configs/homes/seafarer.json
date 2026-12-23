@@ -646,6 +646,12 @@
       "require_all_of": ["dist/index.html", "src-tauri/src/commands/projects.rs", "tests/bundled_plugin_isolation_harness.mjs"]
     },
     {
+      "name": "Contract review 970: one review screen after a contract replaces the phone's quick assessment and the computer's long form; the page, its harness and the vessel-card harness that named the removed forms, no native code and no module file (owner 22-23.12.2026, case 970, answer 970-guard)",
+      "task": "contract-review-970",
+      "when_all_files_in": ["dist/index.html", "tests/bundled_plugin_isolation_harness.mjs", "tests/chartering_vessel_set_harness.mjs"],
+      "require_all_of": ["dist/index.html", "tests/bundled_plugin_isolation_harness.mjs", "tests/chartering_vessel_set_harness.mjs"]
+    },
+    {
       "name": "The safe (redacted) CV is removed as an entity: its renderer, its command and the mailing parameter go; one real CV remains (owner 13-14.12.2026, tasks/104)",
       "task": "no-safe-cv-104",
       "when_all_files_in": ["dist/index.html", "src-tauri/src/commands/cv_commands.rs", "src-tauri/src/commands/packages.rs", "src-tauri/src/cv.rs", "src-tauri/src/db.rs", "src-tauri/src/lib.rs", "tests/bundled_plugin_isolation_harness.mjs"],
@@ -1426,6 +1432,16 @@
       {"name": "seafarer_no_dead_tauri_invoke", "command": "node tests/no_dead_tauri_invoke_harness.mjs"},
       {"name": "seafarer_role_modules", "command": "node tests/role_modules_harness.mjs"}
     ],
+    "contract-review-970": [
+      {"name": "seafarer_bundled_plugin_isolation", "command": "node tests/bundled_plugin_isolation_harness.mjs"},
+      {"name": "seafarer_build_provenance", "command": "node tests/build_provenance_harness.mjs"},
+      {"name": "seafarer_presence_contract", "command": "node tests/seafarer_presence_contract_harness.mjs"},
+      {"name": "seafarer_theme_default", "command": "node tests/seafarer_theme_default_harness.mjs"},
+      {"name": "seafarer_remote_prod_delivery_config", "command": "node tests/remote_prod_delivery_config_harness.mjs"},
+      {"name": "seafarer_chartering_vessel_set", "command": "node tests/chartering_vessel_set_harness.mjs"},
+      {"name": "seafarer_vessel_db_contract", "command": "node tests/vessel_db_contract_harness.mjs"},
+      {"name": "seafarer_no_dead_tauri_invoke", "command": "node tests/no_dead_tauri_invoke_harness.mjs"}
+    ],
     "remove-demo-311": [
       {"name": "seafarer_bundled_plugin_isolation", "command": "node tests/bundled_plugin_isolation_harness.mjs"},
       {"name": "seafarer_login_gate_first_screen", "command": "node tests/login_gate_first_screen_harness.mjs"},
@@ -1959,6 +1975,11 @@
       "src-tauri/src/lib.rs",
       "tests/bundled_plugin_isolation_harness.mjs",
       "tests/role_modules_harness.mjs"
+    ],
+    "contract-review-970": [
+      "dist/index.html",
+      "tests/bundled_plugin_isolation_harness.mjs",
+      "tests/chartering_vessel_set_harness.mjs"
     ],
     "remove-demo-311": [
       "dist/index.html",
