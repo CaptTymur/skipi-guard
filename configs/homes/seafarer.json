@@ -664,6 +664,12 @@
       "require_any_of": ["tests/chartering_port_set_harness.mjs"]
     },
     {
+      "name": "Settings profile 1006: the item «Seafarer profile» and its form leave the settings, the profile of a seafarer is edited in Profile only; the page and the five harnesses that pinned the form in the settings, no native code (owner 26.12.2026, case 1006, answer 1006-route)",
+      "task": "settings-profile-1006",
+      "when_all_files_in": ["dist/index.html", "tests/account_profile_sync_harness.mjs", "tests/bundled_plugin_isolation_harness.mjs", "tests/jobs_profile_visibility_harness.mjs", "tests/one_account_sync_harness.mjs", "tests/unified_settings_fallback_harness.mjs"],
+      "require_all_of": ["dist/index.html", "tests/one_account_sync_harness.mjs", "tests/unified_settings_fallback_harness.mjs"]
+    },
+    {
       "name": "The safe (redacted) CV is removed as an entity: its renderer, its command and the mailing parameter go; one real CV remains (owner 13-14.12.2026, tasks/104)",
       "task": "no-safe-cv-104",
       "when_all_files_in": ["dist/index.html", "src-tauri/src/commands/cv_commands.rs", "src-tauri/src/commands/packages.rs", "src-tauri/src/cv.rs", "src-tauri/src/db.rs", "src-tauri/src/lib.rs", "tests/bundled_plugin_isolation_harness.mjs"],
@@ -1472,6 +1478,17 @@
       {"name": "seafarer_chartering_port_set", "command": "node tests/chartering_port_set_harness.mjs"},
       {"name": "seafarer_chartering_vessel_set", "command": "node tests/chartering_vessel_set_harness.mjs"}
     ],
+    "settings-profile-1006": [
+      {"name": "seafarer_bundled_plugin_isolation", "command": "node tests/bundled_plugin_isolation_harness.mjs"},
+      {"name": "seafarer_build_provenance", "command": "node tests/build_provenance_harness.mjs"},
+      {"name": "seafarer_presence_contract", "command": "node tests/seafarer_presence_contract_harness.mjs"},
+      {"name": "seafarer_theme_default", "command": "node tests/seafarer_theme_default_harness.mjs"},
+      {"name": "seafarer_remote_prod_delivery_config", "command": "node tests/remote_prod_delivery_config_harness.mjs"},
+      {"name": "seafarer_unified_settings_fallback", "command": "node tests/unified_settings_fallback_harness.mjs"},
+      {"name": "seafarer_jobs_profile_visibility", "command": "node tests/jobs_profile_visibility_harness.mjs"},
+      {"name": "seafarer_account_profile_sync", "command": "node tests/account_profile_sync_harness.mjs"},
+      {"name": "seafarer_one_account_sync", "command": "node tests/one_account_sync_harness.mjs"}
+    ],
     "remove-demo-311": [
       {"name": "seafarer_bundled_plugin_isolation", "command": "node tests/bundled_plugin_isolation_harness.mjs"},
       {"name": "seafarer_login_gate_first_screen", "command": "node tests/login_gate_first_screen_harness.mjs"},
@@ -2020,6 +2037,14 @@
     "third-party-name-979": [
       "tests/chartering_port_set_harness.mjs",
       "tests/chartering_vessel_set_harness.mjs"
+    ],
+    "settings-profile-1006": [
+      "dist/index.html",
+      "tests/account_profile_sync_harness.mjs",
+      "tests/bundled_plugin_isolation_harness.mjs",
+      "tests/jobs_profile_visibility_harness.mjs",
+      "tests/one_account_sync_harness.mjs",
+      "tests/unified_settings_fallback_harness.mjs"
     ],
     "remove-demo-311": [
       "dist/index.html",
