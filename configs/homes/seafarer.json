@@ -9,7 +9,7 @@
     "no pairing/QR/camera bridge changes",
     "no Play/TestFlight/upload/deploy"
   ],
-  "release_tasks": ["release", "release-infra", "build-release", "stack-metadata", "mobile-external-url", "login-gate-first-162b", "entry-fork-187", "mobile-ime-inset", "version-bump", "native-share", "ios-apple-project-265b", "brand-icons", "plugin-motion-019", "plugin-capabilities-020", "app-name-skipi", "store-purchase-035", "release-guarded-main-61"],
+  "release_tasks": ["release", "release-infra", "build-release", "stack-metadata", "mobile-external-url", "login-gate-first-162b", "entry-fork-187", "mobile-ime-inset", "version-bump", "native-share", "ios-apple-project-265b", "brand-icons", "plugin-motion-019", "plugin-capabilities-020", "app-name-skipi", "store-purchase-035", "release-guarded-main-61", "ios-min-version-637"],
   "default_task": "plugin-host",
   "exact_task_file_sets": {
     "consent193": [
@@ -125,6 +125,11 @@
       "src-tauri/src/lib.rs",
       "tests/account_profile_sync_harness.mjs",
       "tests/one_account_sync_harness.mjs"
+    ],
+    "ios-min-version-637": [
+      "src-tauri/gen/apple/Podfile",
+      "src-tauri/gen/apple/project.yml",
+      "src-tauri/gen/apple/skipi.xcodeproj/project.pbxproj"
     ]
   },
   "task_routing": [
@@ -674,6 +679,18 @@
       "task": "register-address-403",
       "when_all_files_in": ["dist/index.html", "tests/bundled_plugin_isolation_harness.mjs", "tests/chartering_harness.mjs", "tests/login_gate_first_screen_harness.mjs", "tests/seafarer_presence_contract_harness.mjs"],
       "require_all_of": ["dist/index.html", "tests/bundled_plugin_isolation_harness.mjs", "tests/chartering_harness.mjs", "tests/login_gate_first_screen_harness.mjs", "tests/seafarer_presence_contract_harness.mjs"]
+    },
+    {
+      "name": "iOS minimum version 637: the deployment target of the Apple project — project.yml, the two build settings of project.pbxproj and the platform line of the Podfile; exactly these three files, nothing else of the project (owner 30.12.2026, case 637, answer 152b-guard)",
+      "task": "ios-min-version-637",
+      "when_all_files_in": ["src-tauri/gen/apple/Podfile", "src-tauri/gen/apple/project.yml", "src-tauri/gen/apple/skipi.xcodeproj/project.pbxproj"],
+      "require_all_of": ["src-tauri/gen/apple/Podfile", "src-tauri/gen/apple/project.yml", "src-tauri/gen/apple/skipi.xcodeproj/project.pbxproj"]
+    },
+    {
+      "name": "Support report 943: the button «I have a problem» — the page, the new native command file support.rs with its registration, and the shared harness; no module file, no manifest (owner 30.12.2026, cases 943 and 697, answers 152b-problem and 152b-guard)",
+      "task": "support-report-943",
+      "when_all_files_in": ["dist/index.html", "src-tauri/src/commands/mod.rs", "src-tauri/src/commands/support.rs", "src-tauri/src/lib.rs", "tests/bundled_plugin_isolation_harness.mjs"],
+      "require_all_of": ["dist/index.html", "src-tauri/src/commands/support.rs", "src-tauri/src/lib.rs", "tests/bundled_plugin_isolation_harness.mjs"]
     },
     {
       "name": "The safe (redacted) CV is removed as an entity: its renderer, its command and the mailing parameter go; one real CV remains (owner 13-14.12.2026, tasks/104)",
@@ -1504,6 +1521,23 @@
       {"name": "seafarer_login_gate_first_screen", "command": "node tests/login_gate_first_screen_harness.mjs"},
       {"name": "seafarer_chartering", "command": "node tests/chartering_harness.mjs"}
     ],
+    "ios-min-version-637": [
+      {"name": "seafarer_stack_build_metadata", "command": "node tests/stack_build_metadata_harness.mjs"},
+      {"name": "seafarer_stack_verification_negative_control", "command": "node tests/stack_verification_negative_control_harness.mjs"},
+      {"name": "seafarer_bundled_plugin_isolation", "command": "node tests/bundled_plugin_isolation_harness.mjs"},
+      {"name": "seafarer_build_provenance", "command": "node tests/build_provenance_harness.mjs"},
+      {"name": "seafarer_presence_contract", "command": "node tests/seafarer_presence_contract_harness.mjs"},
+      {"name": "seafarer_theme_default", "command": "node tests/seafarer_theme_default_harness.mjs"},
+      {"name": "seafarer_remote_prod_delivery_config", "command": "node tests/remote_prod_delivery_config_harness.mjs"}
+    ],
+    "support-report-943": [
+      {"name": "seafarer_bundled_plugin_isolation", "command": "node tests/bundled_plugin_isolation_harness.mjs"},
+      {"name": "seafarer_build_provenance", "command": "node tests/build_provenance_harness.mjs"},
+      {"name": "seafarer_presence_contract", "command": "node tests/seafarer_presence_contract_harness.mjs"},
+      {"name": "seafarer_theme_default", "command": "node tests/seafarer_theme_default_harness.mjs"},
+      {"name": "seafarer_remote_prod_delivery_config", "command": "node tests/remote_prod_delivery_config_harness.mjs"},
+      {"name": "seafarer_no_dead_tauri_invoke", "command": "node tests/no_dead_tauri_invoke_harness.mjs"}
+    ],
     "remove-demo-311": [
       {"name": "seafarer_bundled_plugin_isolation", "command": "node tests/bundled_plugin_isolation_harness.mjs"},
       {"name": "seafarer_login_gate_first_screen", "command": "node tests/login_gate_first_screen_harness.mjs"},
@@ -2067,6 +2101,18 @@
       "tests/chartering_harness.mjs",
       "tests/login_gate_first_screen_harness.mjs",
       "tests/seafarer_presence_contract_harness.mjs"
+    ],
+    "ios-min-version-637": [
+      "src-tauri/gen/apple/Podfile",
+      "src-tauri/gen/apple/project.yml",
+      "src-tauri/gen/apple/skipi.xcodeproj/project.pbxproj"
+    ],
+    "support-report-943": [
+      "dist/index.html",
+      "src-tauri/src/commands/mod.rs",
+      "src-tauri/src/commands/support.rs",
+      "src-tauri/src/lib.rs",
+      "tests/bundled_plugin_isolation_harness.mjs"
     ],
     "remove-demo-311": [
       "dist/index.html",

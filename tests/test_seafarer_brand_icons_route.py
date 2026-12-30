@@ -540,10 +540,10 @@ class SeafarerBrandIconsRouteTests(unittest.TestCase):
 
         self.assertEqual(config["release_tasks"].count(BRAND_TASK), 1)
         # later release tasks are appended after it (25.11.2026: plugin-motion-019)
-        self.assertEqual([t for t in config["release_tasks"] if t not in ("plugin-motion-019", "plugin-capabilities-020", "app-name-skipi", "store-purchase-035", "release-guarded-main-61")][-1], BRAND_TASK)
+        self.assertEqual([t for t in config["release_tasks"] if t not in ("plugin-motion-019", "plugin-capabilities-020", "app-name-skipi", "store-purchase-035", "release-guarded-main-61", "ios-min-version-637")][-1], BRAND_TASK)
         self.assertEqual(config["exact_task_file_sets"][BRAND_TASK], BRAND_FILES)
         self.assertEqual(len(config["exact_task_file_sets"][BRAND_TASK]), 52)
-        self.assertEqual((set(config["exact_task_file_sets"]) - {"one-account-sync-192", "consent193", "jobs-profile-visibility-s2"}), {"stack-metadata", "ios-apple-project-265b", BRAND_TASK, "cv-order-282", "career-pattern-302"})
+        self.assertEqual((set(config["exact_task_file_sets"]) - {"one-account-sync-192", "consent193", "jobs-profile-visibility-s2", "ios-min-version-637"}), {"stack-metadata", "ios-apple-project-265b", BRAND_TASK, "cv-order-282", "career-pattern-302"})
         self.assertEqual(config["allowed_file_patterns"][BRAND_TASK], BRAND_FILES)
         self.assertEqual(config["allowed_file_patterns"][PIN_TASK], PIN_FILES)
         self.assertEqual(config["harness_commands"][BRAND_TASK], BRAND_HARNESSES)
@@ -579,7 +579,7 @@ class SeafarerBrandIconsRouteTests(unittest.TestCase):
         config = self.load_config()
         # Preserve the prior exact routing order; sync has its own contract suite.
         routing_tasks = [rule["task"] for rule in config["task_routing"]
-                         if rule["task"] not in ("one-account-sync-192", "consent193", "jobs-profile-visibility-s2", "seafarer-rank-alias-table", "plugins-unbundle", "role-modules-018", "crew-flow-018b", "crew-pilot-modules-018c", "crew-compliance-018d", "plugin-motion-019", "plugin-capabilities-020", "plugin-reviews-021", "empty-slots-212", "port-db-024", "app-name-skipi", "my-vessel-029", "chartering-031", "store-purchase-035", "chartering-vessel-set-039", "chartering-port-set-040", "jobs-open-354", "messaging-proof-46", "port-reviews-feed-505", "notifications-536", "experience-roles-516", "chartering-module-bump", "academy-mobile-066", "chartering-map-565", "salary-survey-7", "add-several-213", "profile-sections-099", "document-links-100", "seafarer-profile-module-101", "cv-import-104", "no-safe-cv-104", "vessel-module-bump", "crewing-ui-106", "cards-733", "recognize-pages-575", "remove-demo-311", "chartering-map-module-782", "cv-layouts-882", "projects-916", "contract-review-970", "information-sync-973", "third-party-name-979", "settings-profile-1006", "register-address-403", "release-guarded-main-61")]
+                         if rule["task"] not in ("one-account-sync-192", "consent193", "jobs-profile-visibility-s2", "seafarer-rank-alias-table", "plugins-unbundle", "role-modules-018", "crew-flow-018b", "crew-pilot-modules-018c", "crew-compliance-018d", "plugin-motion-019", "plugin-capabilities-020", "plugin-reviews-021", "empty-slots-212", "port-db-024", "app-name-skipi", "my-vessel-029", "chartering-031", "store-purchase-035", "chartering-vessel-set-039", "chartering-port-set-040", "jobs-open-354", "messaging-proof-46", "port-reviews-feed-505", "notifications-536", "experience-roles-516", "chartering-module-bump", "academy-mobile-066", "chartering-map-565", "salary-survey-7", "add-several-213", "profile-sections-099", "document-links-100", "seafarer-profile-module-101", "cv-import-104", "no-safe-cv-104", "vessel-module-bump", "crewing-ui-106", "cards-733", "recognize-pages-575", "remove-demo-311", "chartering-map-module-782", "cv-layouts-882", "projects-916", "contract-review-970", "information-sync-973", "third-party-name-979", "settings-profile-1006", "register-address-403", "ios-min-version-637", "support-report-943", "release-guarded-main-61")]
         self.assertEqual(len(routing_tasks), 20)
         self.assertEqual(routing_tasks[16:], [BRAND_TASK, PIN_TASK, "cv-order-282", "career-pattern-302"])
         self.assertEqual(routing_tasks.count(BRAND_TASK), 1)
