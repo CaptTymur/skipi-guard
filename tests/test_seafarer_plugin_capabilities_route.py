@@ -30,7 +30,7 @@ SPEC = importlib.util.spec_from_loader(LOADER.name, LOADER)
 MODULE = importlib.util.module_from_spec(SPEC)
 LOADER.exec_module(MODULE)
 TASK = "plugin-capabilities-020"
-LATER = ("plugin-reviews-021", "empty-slots-212", "port-db-024", "app-name-skipi", "my-vessel-029", "chartering-031", "store-purchase-035", "chartering-vessel-set-039", "chartering-port-set-040", "jobs-open-354", "messaging-proof-46", "port-reviews-feed-505", "notifications-536", "experience-roles-516", "chartering-module-bump", "academy-mobile-066", "chartering-map-565", "salary-survey-7", "add-several-213", "profile-sections-099", "document-links-100", "seafarer-profile-module-101", "cv-import-104", "no-safe-cv-104", "vessel-module-bump", "crewing-ui-106", "cards-733", "recognize-pages-575", "remove-demo-311", "chartering-map-module-782", "cv-layouts-882", "projects-916", "contract-review-970", "information-sync-973", "third-party-name-979", "settings-profile-1006", "register-address-403", "release-guarded-main-61")  # 25.11.2026, oracle in tests/test_seafarer_plugin_reviews_route.py
+LATER = ("plugin-reviews-021", "empty-slots-212", "port-db-024", "app-name-skipi", "my-vessel-029", "chartering-031", "store-purchase-035", "chartering-vessel-set-039", "chartering-port-set-040", "jobs-open-354", "messaging-proof-46", "port-reviews-feed-505", "notifications-536", "experience-roles-516", "chartering-module-bump", "academy-mobile-066", "chartering-map-565", "salary-survey-7", "add-several-213", "profile-sections-099", "document-links-100", "seafarer-profile-module-101", "cv-import-104", "no-safe-cv-104", "vessel-module-bump", "crewing-ui-106", "cards-733", "recognize-pages-575", "remove-demo-311", "chartering-map-module-782", "cv-layouts-882", "projects-916", "contract-review-970", "information-sync-973", "third-party-name-979", "settings-profile-1006", "register-address-403", "ios-min-version-637", "support-report-943", "release-guarded-main-61")  # 25.11.2026, oracle in tests/test_seafarer_plugin_reviews_route.py
 CORE = ["dist/plugin-remote-boot.js", "src-tauri/src/commands/plugin_device.rs", "tests/remote_prod_delivery_config_harness.mjs"]
 MANIFEST = "src-tauri/gen/android/app/src/main/AndroidManifest.xml"
 ACTIVITY = "src-tauri/gen/android/app/src/main/java/app/skipi/seafarer/MainActivity.kt"
@@ -87,7 +87,7 @@ class SeafarerPluginCapabilitiesRouteTests(unittest.TestCase):
 
     def test_release_task_and_no_exact_set(self):
         self.assertEqual(self.config["release_tasks"].count(TASK), 1)
-        self.assertEqual([t for t in self.config["release_tasks"] if t not in ("app-name-skipi", "store-purchase-035", "release-guarded-main-61")][-1], TASK)  # 26.11.2026: app-name-skipi appended after it
+        self.assertEqual([t for t in self.config["release_tasks"] if t not in ("app-name-skipi", "store-purchase-035", "release-guarded-main-61", "ios-min-version-637")][-1], TASK)  # 26.11.2026: app-name-skipi appended after it
         self.assertNotIn(TASK, self.config.get("exact_task_file_sets", {}))
 
     def test_runs_the_plugin_host_harnesses_and_the_invoke_check(self):

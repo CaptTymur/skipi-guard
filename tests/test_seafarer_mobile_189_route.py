@@ -487,7 +487,7 @@ class SeafarerMobile189RouteTests(unittest.TestCase):
         # brand-icons joined in wave 0.4.192 (2026-09-12): release + exact set
         # of 52 files, oracle in tests/test_seafarer_brand_icons_route.py.
         self.assertEqual(
-            (set(config["exact_task_file_sets"]) - {"one-account-sync-192", "consent193", "jobs-profile-visibility-s2"}),
+            (set(config["exact_task_file_sets"]) - {"one-account-sync-192", "consent193", "jobs-profile-visibility-s2", "ios-min-version-637"}),
             {"stack-metadata", "ios-apple-project-265b", "brand-icons", "cv-order-282", "career-pattern-302"},
         )
 
